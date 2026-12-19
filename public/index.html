@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarTrack — Never miss a scholarship deadline</title>
+  <meta name="description" content="Official Scholarship & Fellowship Deadline Tracker for Indian students. Verified government and institution sources with live countdowns and deadline alerts." />
+  <meta property="og:title" content="ScholarTrack — Scholarship & Fellowship Deadline Tracker" />
+  <meta property="og:description" content="Only official government and institution sources. Every notice links directly to its original page." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" data-link>
+        <img src="/favicon.svg" alt="" width="34" height="34" />
+        <span>Scholar<strong>Track</strong></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation"></nav>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light mode" title="Toggle theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="app-root">
+      <div class="container" style="padding:3rem 1rem;">
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Information is collected from official public sources. Always confirm eligibility and deadlines on the official website.</p>
+      <p class="footer-meta">ScholarTrack · Official Indian Scholarship & Fellowship Monitor</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

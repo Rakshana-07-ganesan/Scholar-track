@@ -1,0 +1,17 @@
+# Source Approval Register
+
+Every source in ScholarTrack is checked against the domain allowlist (`.gov.in`, `.nic.in`, `.ac.in`, `.edu.in`, `.res.in`, or explicitly approved official domains) and `robots.txt` prior to activation.
+
+| # | Source Name | URL | `robots.txt` Result | Terms & Access Review | Fields Collected | Schedule | Risks & Fallback |
+|---|---|---|---|---|---|---|---|
+| 1 | National Scholarship Portal (NSP) — All Schemes | `https://scholarships.gov.in/All-Scholarships` | HTTP 404 (treated as no restrictions per policy) | Public MeitY/NIC portal for AY 2026-27 schemes. Static server-rendered HTML accordion. | Scheme title, Ministry/provider, open/closing dates (`DD-MM-YYYY`), verification dates, official Specifications PDF URL. | Every 6 hours + startup (`SCRAPE_INTERVAL_HOURS=6`) | Layout/CSS class changes (detected by zero-notice failure flag). Fallback: Operator URL extraction form. |
+| 2 | National Scholarship Portal (NSP) — Announcements | `https://scholarships.gov.in/public/grievance/ViewMoreAnnouncement` | HTTP 404 (no restrictions) | Public NSP notice board. Static HTML `<ul><li>` under `<section class="pages-section">`. | Notice text, scheme name, deadline sentence snippet, official portal/PDF link. | Every 6 hours + startup | Helpdesk/OTP tips mixed into list (filtered by scholarship keywords). Fallback: Playwright or Operator form. |
+| 3 | DST INSPIRE Portal — Announcements | `https://online-inspire.gov.in/` | HTTP 404 (no restrictions) | Public DST (Ministry of Science & Technology) portal. Static HTML marquee + accordion. | Announcement title, category (Scholarship/Fellowship/Faculty), deadline text, official `/Account/OpenDocument?documentId=...` link. | Every 6 hours + startup | Some notices link directly to PDFs without dates in the link title (honestly labelled `Date not announced`). |
+| 4 | ICMR Fellowships & Announcements | `https://www.icmr.gov.in/fellowships` | HTTP 200 (`User-agent: * Allow: /`) | Public ICMR portal explicitly allowing crawling. | Fellowship title, STS/PhD/PDF ticker dates, official ICMR program link. | Every 6 hours + startup | Ticker announcements mix workshops with fellowships (filtered by fellowship/STS/PhD keywords). |
+| 5 | DST Call for Proposals & Fellowships | `https://www.dst.gov.in/offerings/call-for-proposals` | HTTP 200 (`User-agent: * Allow: /`) | Next.js JS-rendered page explicitly allowing crawling (`Allow: /`). | Fellowship/proposal card titles, summaries, official `/offerings/initiative/details/...` links. | Every 6 hours + startup | Requires headless Chromium (Playwright) and depends on Next.js DOM load time. |
+
+## Excluded / Blocked Sources Evaluated
+
+- **PIB Ministry of Education (`https://pib.gov.in` / `https://www.pib.gov.in`)**: Tested with honest `ScholarTrackBot/1.0` User-Agent on `robots.txt` and RSS endpoint (`RssMain.aspx?ModId=6&Lang=1&Reg=3`). Akamai CDN returned `HTTP 403 Forbidden (Access Denied)`. Per ScholarTrack ethics rules (no User-Agent spoofing or access-control evasion), PIB is **not** scraped automatically. Relevant PIB releases can be manually verified by the operator if needed.
+- **AICTE Portal (`https://www.aicte-india.org`)**: Timed out during automated probe (`> 8s` TLS/edge hang). However, all AICTE scholarships (Pragati, Saksham, Swanath, PM-USP J&K/Ladakh) are already officially published with verified AY 2026-27 dates on NSP (`scholarships.gov.in/All-Scholarships`).
+- **Buddy4Study / Careers360 / news blogs**: Permanently excluded by domain allowlist policy (`services/domainPolicy.js`).

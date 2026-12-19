@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: scholartrack
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: scholartrack-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: DATABASE_PATH
+        value: /var/data/scholartrack.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: operator@scholartrack.in
+      - key: SCRAPE_INTERVAL_HOURS
+        value: "6"
+      - key: SCRAPE_DELAY_MS
+        value: "2200"
+      - key: SCRAPE_ON_START
+        value: "true"
